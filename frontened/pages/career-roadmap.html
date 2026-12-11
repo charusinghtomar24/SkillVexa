@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap | SkillVexa</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/career-roadmap.css">
+</head>
+
+<body>
+
+    <div class="roadmap-container">
+
+        <!-- Header -->
+        <header class="roadmap-header">
+
+            <div class="header-left">
+                <a href="./dashboard.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="header-brand">
+                <div class="logo">SkillVexa</div>
+                <p>Your Next Step Starts Here.</p>
+            </div>
+
+            <div class="header-right">
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+
+        </header>
+
+        <!-- Main Content -->
+        <main class="roadmap-main">
+
+            <!-- Page Introduction -->
+            <section class="page-intro">
+
+                <span class="eyebrow">
+                    <i class="fa-solid fa-route"></i>
+                    YOUR CAREER JOURNEY
+                </span>
+
+                <h1>Build Your Career Roadmap</h1>
+
+                <p>
+                    Choose your dream career and create a step-by-step
+                    plan to move closer to your professional goals.
+                </p>
+
+            </section>
+
+            <!-- Career Input Card -->
+            <section class="career-card">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <div>
+                        <h2>What's Your Dream Career?</h2>
+                        <p>Enter any career you want to pursue.</p>
+                    </div>
+
+                </div>
+
+                <form id="roadmapForm">
+
+                    <label for="careerGoal">Your Career Goal</label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <input
+                            type="text"
+                            id="careerGoal"
+                            name="careerGoal"
+                            placeholder="e.g. Software Engineer, Designer, Data Analyst..."
+                            maxlength="150"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+                    <p class="input-hint">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        You can enter any career, not just the suggested examples.
+                    </p>
+
+                    <div class="suggestion-label">
+                        Need some inspiration?
+                    </div>
+
+                    <div class="career-suggestions">
+
+                        <button
+                            type="button"
+                            class="suggestion-chip"
+                            data-career="Software Engineer"
+                        >
+                            Software Engineer
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-chip"
+                            data-career="Data Analyst"
+                        >
+                            Data Analyst
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-chip"
+                            data-career="Cybersecurity Analyst"
+                        >
+                            Cybersecurity Analyst
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-chip"
+                            data-career="Graphic Designer"
+                        >
+                            Graphic Designer
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-chip"
+                            data-career="Digital Marketer"
+                        >
+                            Digital Marketer
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="generateBtn"
+                        class="generate-btn"
+                    >
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Generate My Roadmap
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Status Message -->
+            <div
+                id="statusMessage"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+            <!-- Generated Roadmap -->
+            <section
+                id="roadmapResult"
+                class="result-section"
+                hidden
+            >
+
+                <div class="result-heading">
+
+                    <div>
+                        <span class="eyebrow">YOUR PERSONAL PLAN</span>
+
+                        <h2 id="resultCareerTitle">
+                            Career Roadmap
+                        </h2>
+
+                        <p>
+                            Follow these steps to work toward your career goal.
+                        </p>
+                    </div>
+
+                    <span class="saved-badge">
+                        <i class="fa-solid fa-check-circle"></i>
+                        Saved
+                    </span>
+
+                </div>
+
+                <div class="roadmap-summary">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <strong>5-Month Learning Plan</strong>
+
+                        <p>
+                            Learn, practise, build projects and prepare for opportunities.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="roadmapTimeline"
+                    class="roadmap-timeline"
+                ></div>
+
+            </section>
+
+            <!-- Saved Roadmaps -->
+            <section class="saved-section">
+
+                <div class="saved-section-heading">
+
+                    <div>
+                        <span class="eyebrow">YOUR PROGRESS</span>
+
+                        <h2>Saved Career Roadmaps</h2>
+
+                        <p>
+                            Revisit your previously generated career plans.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshRoadmapsBtn"
+                        class="refresh-btn"
+                        title="Refresh saved roadmaps"
+                    >
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div
+                    id="savedRoadmaps"
+                    class="saved-roadmaps"
+                >
+
+                    <div class="empty-state">
+                        <i class="fa-solid fa-map"></i>
+
+                        <h3>Your roadmaps will appear here</h3>
+
+                        <p>
+                            Generate your first roadmap to get started.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="roadmap-footer">
+            <p>SkillVexa · Your Next Step Starts Here.</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/api.js"></script>
+    <script src="../js/career-roadmap.js"></script>
+     <script src="../js/floating-chat.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillVexa | Login & Register</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <!-- Separate CSS for new authentication features -->
+    <link rel="stylesheet" href="../css/auth-extra.css">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <!-- Logo -->
+        <div class="logo">SkillVexa</div>
+
+        <h1 id="auth-title">Welcome Back</h1>
+
+        <p class="subtitle" id="auth-subtitle">
+            Your Next Step Starts Here.
+        </p>
+
+        <!-- ============================= -->
+        <!-- LOGIN FORM -->
+        <!-- ============================= -->
+
+        <div class="form-container login-form" id="loginSection">
+
+            <form id="loginForm"
+                  onsubmit="event.preventDefault(); loginUser();">
+
+                <!-- Login role selection -->
+                <div class="role-selection" id="roleSelection">
+
+                    <p class="role-heading">Continue as</p>
+
+                    <div class="role-options">
+
+                        <button
+                            type="button"
+                            class="role-option active"
+                            id="studentLoginOption"
+                            data-role="USER"
+                            aria-pressed="true">
+
+                            <span class="role-icon">🎓</span>
+                            <span class="role-name">Student Login</span>
+                            <span class="role-description">
+                                Access your career dashboard
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="role-option"
+                            id="adminLoginOption"
+                            data-role="ADMIN"
+                            aria-pressed="false">
+
+                            <span class="role-icon">🛡️</span>
+                            <span class="role-name">Admin Login</span>
+                            <span class="role-description">
+                                Access the admin panel
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <input
+                        type="hidden"
+                        id="selectedLoginRole"
+                        value="USER">
+
+                </div>
+
+                <!-- Email -->
+                <div class="input-box">
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        autocomplete="username"
+                        required>
+
+                    <label for="loginEmail">Email Address</label>
+
+                </div>
+
+                <!-- Password -->
+                <div class="input-box">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        autocomplete="current-password"
+                        required>
+
+                    <label for="loginPassword">Password</label>
+
+                </div>
+
+                <!-- Login options -->
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPasswordLink">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="auth-btn" id="loginBtn">
+                    Student Login
+                </button>
+
+                <p id="loginMessage"
+                   class="auth-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+            <p class="switch-text" id="registerSwitchText">
+                Don't have an account?
+                <a href="#" id="showRegister">Create Account</a>
+            </p>
+
+        </div>
+
+        <!-- ============================= -->
+        <!-- REGISTER FORM -->
+        <!-- ============================= -->
+
+        <div class="form-container register-form"
+             id="registerSection"
+             style="display: none;">
+
+            <form id="registerForm"
+                  onsubmit="event.preventDefault(); registerUser();">
+
+                <div class="input-box">
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        name="name"
+                        autocomplete="name"
+                        minlength="2"
+                        required>
+
+                    <label for="registerName">Full Name</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        autocomplete="email"
+                        required>
+
+                    <label for="registerEmail">Email Address</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        name="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+
+                    <label for="registerPassword">Password</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+
+                    <label for="confirmPassword">Confirm Password</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <select id="careerGoal"
+                            name="careerGoal"
+                            required>
+
+                        <option value="" selected disabled>
+                            Select Career Goal
+                        </option>
+
+                        <option value="Full Stack Developer">
+                            Full Stack Developer
+                        </option>
+
+                        <option value="Data Analyst">
+                            Data Analyst
+                        </option>
+
+                        <option value="Data Scientist">
+                            Data Scientist
+                        </option>
+
+                        <option value="UI/UX Designer">
+                            UI/UX Designer
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        id="registerBtn">
+                    Create Account
+                </button>
+
+                <p id="registerMessage"
+                   class="auth-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+        </div>
+
+        <!-- ============================= -->
+        <!-- FORGOT PASSWORD / SEND OTP -->
+        <!-- ============================= -->
+
+        <div class="form-container forgot-password-form"
+             id="forgotPasswordSection"
+             style="display: none;">
+
+            <div class="form-intro">
+                <h2>Forgot Password?</h2>
+
+                <p>
+                    Enter your registered email address.
+                    We'll send you a password reset OTP.
+                </p>
+            </div>
+
+            <form id="forgotPasswordForm">
+
+                <div class="input-box">
+
+                    <input
+                        type="email"
+                        id="forgotEmail"
+                        name="email"
+                        autocomplete="email"
+                        required>
+
+                    <label for="forgotEmail">Registered Email Address</label>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        id="sendOtpBtn">
+                    Send OTP
+                </button>
+
+                <p id="forgotPasswordMessage"
+                   class="auth-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+            <p class="switch-text">
+                Remember your password?
+                <a href="#" id="backToLoginFromForgot">Back to Login</a>
+            </p>
+
+        </div>
+
+        <!-- ============================= -->
+        <!-- VERIFY OTP / RESET PASSWORD -->
+        <!-- ============================= -->
+
+        <div class="form-container reset-password-form"
+             id="resetPasswordSection"
+             style="display: none;">
+
+            <div class="form-intro">
+                <h2>Reset Password</h2>
+
+                <p>
+                    Enter the six-digit OTP sent to your email
+                    and choose a new password.
+                </p>
+            </div>
+
+            <form id="resetPasswordForm">
+
+                <!-- Email retained from the previous step -->
+                <div class="input-box">
+
+                    <input
+                        type="email"
+                        id="resetEmail"
+                        name="email"
+                        autocomplete="email"
+                        required
+                        readonly>
+
+                    <label for="resetEmail">Email Address</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <input
+                        type="text"
+                        id="resetOtp"
+                        name="otp"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        minlength="6"
+                        maxlength="6"
+                        autocomplete="one-time-code"
+                        required>
+
+                    <label for="resetOtp">Six-Digit OTP</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        name="newPassword"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+
+                    <label for="newPassword">New Password</label>
+
+                </div>
+
+                <div class="input-box">
+
+                    <input
+                        type="password"
+                        id="confirmNewPassword"
+                        name="confirmPassword"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+
+                    <label for="confirmNewPassword">
+                        Confirm New Password
+                    </label>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        id="resetPasswordBtn">
+                    Reset Password
+                </button>
+
+                <p id="resetPasswordMessage"
+                   class="auth-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+            <p class="switch-text">
+                <a href="#" id="backToLoginFromReset">
+                    Back to Login
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+
+</body>
+</html>

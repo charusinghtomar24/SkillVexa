@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillVexa | Admin Panel</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">SkillVexa</div>
+            <p>Your Next Step Starts Here.</p>
+            <span class="admin-badge">ADMIN PORTAL</span>
+        </div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-module="dashboard">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-link" data-module="users">
+                <i class="fa-solid fa-users"></i>
+                <span>User Management</span>
+            </button>
+
+            <button class="nav-link" data-module="skills">
+                <i class="fa-solid fa-code"></i>
+                <span>Skills</span>
+            </button>
+
+            <button class="nav-link" data-module="resumes">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resume Management</span>
+            </button>
+
+            <button class="nav-link" data-module="resumeAnalysis">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>Resume Analysis</span>
+            </button>
+
+            <button class="nav-link" data-module="skillGap">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Skill Gap Analysis</span>
+            </button>
+
+            <button class="nav-link" data-module="roadmaps">
+                <i class="fa-solid fa-route"></i>
+                <span>Career Roadmaps</span>
+            </button>
+
+            <button class="nav-link" data-module="chatHistory">
+                <i class="fa-solid fa-comments"></i>
+                <span>Career Assistant</span>
+            </button>
+
+            <button class="nav-link" data-module="interviews">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>Interview Preparation</span>
+            </button>
+
+        </nav>
+
+        <button class="logout-button" id="logoutButton">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="menuButton" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <p class="eyebrow">SKILLVEXA ADMINISTRATION</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Portal</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content-area">
+
+            <div class="notice" id="notice" role="status" hidden></div>
+
+            <!-- DASHBOARD -->
+            <section id="dashboardModule" class="module-section">
+
+                <div class="welcome-banner">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h2>Welcome to SkillVexa</h2>
+                        <p>Monitor students and explore platform activity.</p>
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p>Registered Users</p>
+                            <h3 id="totalUsers">—</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <p>Uploaded Resumes</p>
+                            <h3 id="totalResumes">—</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <div>
+                            <p>Career Roadmaps</p>
+                            <h3 id="totalRoadmaps">—</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <p>Available Skills</p>
+                            <h3 id="totalSkills">—</h3>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="panel-card">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Platform Modules</h2>
+                            <p>Choose a module to view its available records.</p>
+                        </div>
+                    </div>
+
+                    <div class="module-grid">
+
+                        <button class="module-card" data-module="users">
+                            <i class="fa-solid fa-users"></i>
+                            <span>User Management</span>
+                            <small>View registered students</small>
+                        </button>
+
+                        <button class="module-card" data-module="resumes">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Resume Management</span>
+                            <small>View uploaded resumes</small>
+                        </button>
+
+                        <button class="module-card" data-module="resumeAnalysis">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span>Resume Analysis</span>
+                            <small>View analysis records</small>
+                        </button>
+
+                        <button class="module-card" data-module="skillGap">
+                            <i class="fa-solid fa-bullseye"></i>
+                            <span>Skill Gap Analysis</span>
+                            <small>View skill gap records</small>
+                        </button>
+
+                        <button class="module-card" data-module="roadmaps">
+                            <i class="fa-solid fa-route"></i>
+                            <span>Career Roadmaps</span>
+                            <small>View career roadmaps</small>
+                        </button>
+
+                        <button class="module-card" data-module="chatHistory">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Career Assistant</span>
+                            <small>View chat history</small>
+                        </button>
+
+                        <button class="module-card" data-module="interviews">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                            <span>Interview Preparation</span>
+                            <small>View interview questions</small>
+                        </button>
+
+                        <button class="module-card" data-module="skills">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Skill Management</span>
+                            <small>View available skills</small>
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DATA MODULES -->
+            <section id="dataModule" class="module-section" hidden>
+
+                <div class="panel-card">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2 id="tableHeading">Records</h2>
+                            <p id="tableDescription">Available platform records</p>
+                        </div>
+
+                        <button class="refresh-button" id="refreshButton">
+                            <i class="fa-solid fa-rotate"></i>
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="search-wrapper" id="searchWrapper" hidden>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="search"
+                            id="userSearch"
+                            placeholder="Search by name, email or career goal..."
+                            autocomplete="off">
+                    </div>
+
+                    <div class="table-status" id="tableStatus">
+                        Loading records...
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="footer">
+            <span>SkillVexa Admin Portal</span>
+            <span>Your Next Step Starts Here.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

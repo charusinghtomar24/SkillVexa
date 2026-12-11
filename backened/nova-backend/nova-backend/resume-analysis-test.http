@@ -1,0 +1,15 @@
+POST http://localhost:8080/resume-analysis
+Content-Type: application/json
+
+{
+    "resumeId": 4,
+    "userId": 2,
+    "missingSkills": "Spring Security, Docker",
+    "strengths": "Java, SQL, Projects",
+    "suggestions": "Add more backend projects",
+    "matchScore": 85
+}
+
+
+###
+GET http://localhost:8080/resume-analysis/resume/4

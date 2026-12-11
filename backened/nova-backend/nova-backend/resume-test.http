@@ -1,0 +1,13 @@
+POST http://localhost:8080/resumes/upload
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="userId"
+
+2
+--boundary
+Content-Disposition: form-data; name="file"; filename="Ashvani Shukla BCA2ndyr A (1).pdf"
+Content-Type: application/pdf
+
+< C:\Users\Hp\Downloads\Ashvani Shukla BCA2ndyr A (1).pdf
+--boundary--

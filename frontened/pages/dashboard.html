@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillVexa Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">SkillVexa</div>
+            <p>Your Next Step Starts Here.</p>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <a href="profile.html">
+                    <i class="fa-solid fa-user"></i>
+                    Profile Management
+                </a>
+            </li>
+
+            <li>
+                <a href="resume.html">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Resume Upload &amp; Analysis
+                </a>
+            </li>
+
+            <li>
+                <a href="skill-gap.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Skill Gap Analysis
+                </a>
+            </li>
+
+            <!-- Career Roadmap: Corrected link -->
+            <li>
+                <a href="career-roadmap.html">
+                    <i class="fa-solid fa-map"></i>
+                    Career Roadmap
+                </a>
+            </li>
+
+            <li>
+                <a href="ai-chat.html">
+                    <i class="fa-solid fa-robot"></i>
+                    AI Career Assistant
+                </a>
+            </li>
+
+            <li>
+                <a href="interview.html">
+                    <i class="fa-solid fa-microphone"></i>
+                    Interview Preparation
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+        <button class="logout-btn" type="button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Section -->
+        <div class="top-section">
+
+            <div class="welcome-text">
+                <h1 id="welcomeHeading">Welcome Back 👋</h1>
+                <p>Continue your career journey with SkillVexa.</p>
+            </div>
+
+            <div class="user-card">
+
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h3 id="dashboardUserName">Student</h3>
+                    <p>BCA Student</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Profile Completion -->
+        <div class="profile-card">
+
+            <div>
+                <h3>Profile Completion</h3>
+                <p>Complete your profile to get better career recommendations.</p>
+            </div>
+
+            <div class="progress-box">
+
+                <div class="progress-bar">
+                    <span></span>
+                </div>
+
+                <h2>80%</h2>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <h2 class="section-heading">Quick Actions</h2>
+
+        <div class="feature-grid">
+
+            <a href="resume.html" class="feature-card">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+                <h3>Resume Upload &amp; Analysis</h3>
+
+                <p>
+                    Upload your resume and get insights and improvement suggestions.
+                </p>
+
+            </a>
+
+            <a href="skill-gap.html" class="feature-card">
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                <h3>Skill Gap Analysis</h3>
+
+                <p>
+                    Find missing skills and improve according to your career goal.
+                </p>
+
+            </a>
+
+            <!-- Career Roadmap: Corrected link -->
+            <a href="career-roadmap.html" class="feature-card">
+
+                <i class="fa-solid fa-road"></i>
+
+                <h3>Career Roadmap</h3>
+
+                <p>
+                    Follow your personalized career growth path step by step.
+                </p>
+
+            </a>
+
+            <a href="ai-chat.html" class="feature-card">
+
+                <i class="fa-solid fa-robot"></i>
+
+                <h3>AI Career Assistant</h3>
+
+                <p>
+                    Get career guidance with your AI assistant.
+                </p>
+
+            </a>
+
+        </div>
+
+        <!-- Recent Activity -->
+        <h2 class="section-heading">Recent Activity</h2>
+
+        <div class="activity-card">
+
+            <p>
+                <i class="fa-solid fa-circle-check"></i>
+                Profile created successfully
+            </p>
+
+            <p>
+                <i class="fa-solid fa-file"></i>
+                Resume analysis pending
+            </p>
+
+            <p>
+                <i class="fa-solid fa-route"></i>
+                Career roadmap ready to explore
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/dashboard.js"></script>
+  <script src="../js/floating-chat.js"></script>
+
+</body>
+</html>

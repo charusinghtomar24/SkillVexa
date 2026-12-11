@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillVexa - Resume Analysis</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Resume Styles -->
+    <link rel="stylesheet" href="../css/resume.css">
+</head>
+
+<body>
+
+    <div class="resume-page">
+
+        <!-- Header: Consistent with Profile Management -->
+        <header class="profile-style-header">
+
+            <div class="header-left">
+                <a href="dashboard.html" class="back-btn" aria-label="Back to Dashboard">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+
+            <a href="dashboard.html" class="header-brand" aria-label="SkillVexa Home">
+                <span class="logo">SkillVexa</span>
+                <span class="tagline">Your Next Step Starts Here.</span>
+            </a>
+
+            <div class="header-right" aria-label="User">
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+
+        </header>
+
+
+
+        <!-- Page Introduction -->
+        <section class="resume-intro">
+
+            <div class="intro-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div class="intro-content">
+                <span class="eyebrow">CAREER DEVELOPMENT</span>
+
+                <h1>Resume Analysis</h1>
+
+                <p>
+                    Upload your resume and get career insights
+                    based on your target role or job description.
+                </p>
+            </div>
+
+        </section>
+
+
+
+        <!-- Upload Section -->
+        <section class="resume-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
+                <div>
+                    <h2>Upload Resume</h2>
+                    <p>Upload your latest resume in PDF format.</p>
+                </div>
+
+            </div>
+
+
+
+            <!-- Upload Area -->
+            <div id="dropArea" class="drop-area">
+
+                <div class="upload-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+
+                <h3>Drag &amp; Drop your resume here</h3>
+
+                <p class="drop-description">
+                    or browse files from your device
+                </p>
+
+                <label for="resumeFile" class="browse-btn">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Browse File
+                </label>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf"
+                    hidden
+                >
+
+                <p class="file-info">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    PDF files only
+                </p>
+
+            </div>
+
+
+
+            <!-- Selected File -->
+            <div
+                id="selectedFile"
+                class="selected-file"
+                style="display: none;"
+            >
+
+                <div class="selected-file-info">
+
+                    <div class="pdf-file-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+
+                    <div class="selected-file-text">
+                        <span class="selected-file-label">Selected file</span>
+                        <span id="selectedFileName"></span>
+                    </div>
+
+                </div>
+
+                <div class="selected-file-actions">
+
+                    <button
+                        type="button"
+                        id="uploadBtn"
+                        class="primary-btn"
+                    >
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Upload Resume
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelFileBtn"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Resume List -->
+        <section class="resume-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+
+                <div>
+                    <h2>Your Resumes</h2>
+                    <p>
+                        Select a resume to analyze it for a specific job role.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="resumeList" class="resume-list">
+
+                <p class="empty-message">
+                    <i class="fa-regular fa-file-lines"></i>
+                    No resumes uploaded yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Analysis Section -->
+        <section
+            id="analysisSection"
+            class="resume-card analysis-section"
+            style="display: none;"
+        >
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div>
+                    <h2>Analyze Your Resume</h2>
+                    <p>Tell SkillVexa which role you are targeting.</p>
+                </div>
+
+            </div>
+
+
+
+            <!-- Target Role -->
+            <div class="form-group">
+
+                <label for="targetRole">
+                    Target Job Role
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="targetRole"
+                    placeholder="Example: Java Developer"
+                    autocomplete="off"
+                >
+
+                <small>
+                    Enter the job role you are preparing for.
+                </small>
+
+            </div>
+
+
+
+            <!-- Job Description -->
+            <div class="form-group">
+
+                <label for="jobDescription">
+                    Job Description
+                    <span class="optional">(Optional)</span>
+                </label>
+
+                <textarea
+                    id="jobDescription"
+                    rows="8"
+                    placeholder="Paste the job description here if you have one. SkillVexa will compare your resume with the requirements mentioned in it."
+                ></textarea>
+
+                <small>
+                    If you don't have a job description, standard requirements
+                    for your selected role can be used.
+                </small>
+
+            </div>
+
+
+
+            <!-- Analyze Button -->
+            <div class="analysis-action">
+
+                <button
+                    type="button"
+                    id="analyzeBtn"
+                    class="primary-btn"
+                >
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Analyze Resume
+                </button>
+
+            </div>
+
+
+
+            <!-- Analysis Loading -->
+            <div
+                id="analysisLoading"
+                class="analysis-loading"
+                style="display: none;"
+            >
+
+                <div class="loader"></div>
+
+                <p>SkillVexa is analyzing your resume...</p>
+
+            </div>
+
+
+
+            <!-- Analysis Result -->
+            <div
+                id="analysisResult"
+                class="analysis-result"
+                style="display: none;"
+            >
+
+                <!-- Score -->
+                <div class="score-card">
+
+                    <div class="score-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <span>Resume Match Score</span>
+
+                    <strong id="matchScore">0%</strong>
+
+                    <p class="score-caption">
+                        Your resume's alignment with the target role
+                    </p>
+
+                </div>
+
+
+
+                <!-- Role -->
+                <div class="result-card">
+
+                    <div class="result-card-heading">
+
+                        <div class="result-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+
+                        <h3>Target Role</h3>
+
+                    </div>
+
+                    <p id="resultRole">-</p>
+
+                </div>
+
+
+
+                <!-- Matched Skills -->
+                <div class="result-card">
+
+                    <div class="result-card-heading">
+
+                        <div class="result-icon success-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <h3>Matched Skills</h3>
+
+                    </div>
+
+                    <p id="matchedSkills">-</p>
+
+                </div>
+
+
+
+                <!-- Missing Skills -->
+                <div class="result-card">
+
+                    <div class="result-card-heading">
+
+                        <div class="result-icon warning-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <h3>Missing Skills</h3>
+
+                    </div>
+
+                    <p id="missingSkills">-</p>
+
+                </div>
+
+
+
+                <!-- Strengths -->
+                <div class="result-card">
+
+                    <div class="result-card-heading">
+
+                        <div class="result-icon success-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <h3>Strengths</h3>
+
+                    </div>
+
+                    <p id="strengths">-</p>
+
+                </div>
+
+
+
+                <!-- Suggestions -->
+                <div class="result-card">
+
+                    <div class="result-card-heading">
+
+                        <div class="result-icon suggestion-icon">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+
+                        <h3>Suggestions</h3>
+
+                    </div>
+
+                    <p id="suggestions">-</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Analysis History -->
+        <section class="resume-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <div>
+                    <h2>Analysis History</h2>
+                    <p>View your previous resume analyses.</p>
+                </div>
+
+            </div>
+
+            <div id="analysisHistory" class="history-list">
+
+                <p class="empty-message">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    No analysis history available.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+    <!-- Existing JavaScript: Unchanged -->
+    <script src="../js/api.js"></script>
+    <script src="../js/resume.js"></script>
+    <script src="../js/floating-chat.js"></script>
+
+
+</body>
+
+</html>

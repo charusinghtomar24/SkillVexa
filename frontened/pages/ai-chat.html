@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Assistant | SkillVexa</title>
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/ai-chat.css">
+</head>
+
+<body>
+
+    <div class="chat-layout">
+
+        <!-- Sidebar -->
+        <aside class="chat-sidebar">
+
+            <a href="dashboard.html" class="brand">
+                <span class="brand-name">SkillVexa</span>
+                <span class="brand-tagline">Your Next Step Starts Here.</span>
+            </a>
+
+            <a href="dashboard.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-heading">
+                <i class="fa-solid fa-compass"></i>
+                CAREER TOOLS
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="profile.html">
+                    <i class="fa-regular fa-user"></i>
+                    Profile
+                </a>
+
+                <a href="resume.html">
+                    <i class="fa-regular fa-file-lines"></i>
+                    Resume Analysis
+                </a>
+
+                <a href="skill-gap.html">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    Skill Gap Analysis
+                </a>
+
+                <a href="career-roadmap.html">
+                    <i class="fa-solid fa-route"></i>
+                    Career Roadmap
+                </a>
+
+                <a href="ai-chat.html" class="active">
+                    <i class="fa-solid fa-robot"></i>
+                    AI Career Assistant
+                </a>
+
+                <a href="interview.html">
+                    <i class="fa-solid fa-comments"></i>
+                    Interview Preparation
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <i class="fa-solid fa-lightbulb"></i>
+                <p>
+                    Every expert was once a beginner. Keep learning and moving forward.
+                </p>
+            </div>
+
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+
+            <!-- Header -->
+            <header class="chat-header">
+
+                <div class="assistant-identity">
+
+                    <div class="assistant-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div>
+                        <h1>AI Career Assistant</h1>
+
+                        <p>
+                            <span class="online-indicator"></span>
+                            Your personal career guide
+                        </p>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="newChatBtn"
+                    class="new-chat-btn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    New Chat
+                </button>
+
+            </header>
+
+            <!-- Conversation -->
+            <section
+                id="chatMessages"
+                class="chat-messages"
+                aria-live="polite"
+                aria-label="Chat conversation"
+            >
+
+                <div class="welcome-panel" id="welcomePanel">
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+
+                    <span class="welcome-label">WELCOME TO YOUR CAREER GUIDE</span>
+
+                    <h2>Hi! How can I help you today?</h2>
+
+                    <p>
+                        Ask me about career options, required skills,
+                        learning plans, resumes, or interview preparation.
+                    </p>
+
+                    <div class="suggestion-grid">
+
+                        <button
+                            type="button"
+                            class="suggestion-card"
+                            data-prompt="What career options are available after BCA?"
+                        >
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            <span>
+                                <strong>Career options</strong>
+                                <small>Explore careers after BCA</small>
+                            </span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-card"
+                            data-prompt="What skills should I learn to become a Java developer?"
+                        >
+                            <i class="fa-solid fa-code"></i>
+
+                            <span>
+                                <strong>Skills to learn</strong>
+                                <small>Build your technical skills</small>
+                            </span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-card"
+                            data-prompt="How can I prepare for a fresher job interview?"
+                        >
+                            <i class="fa-solid fa-user-tie"></i>
+
+                            <span>
+                                <strong>Interview preparation</strong>
+                                <small>Get ready for interviews</small>
+                            </span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-card"
+                            data-prompt="How can I improve my resume as a fresher?"
+                        >
+                            <i class="fa-solid fa-file-lines"></i>
+
+                            <span>
+                                <strong>Resume guidance</strong>
+                                <small>Improve your resume</small>
+                            </span>
+
+                            <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Error / Status Message -->
+            <div
+                id="chatStatus"
+                class="chat-status"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+            <!-- Input Area -->
+            <footer class="chat-footer">
+
+                <form id="chatForm" class="chat-form">
+
+                    <textarea
+                        id="messageInput"
+                        name="message"
+                        placeholder="Ask anything about your career..."
+                        rows="1"
+                        maxlength="2000"
+                        aria-label="Your message"
+                        required
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="sendMessageBtn"
+                        class="send-btn"
+                        aria-label="Send message"
+                        title="Send message"
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+                <p class="chat-disclaimer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    AI guidance can help you explore options. Verify important
+                    career and recruitment information independently.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/ai-chat.js"></script>
+
+</body>
+
+</html>

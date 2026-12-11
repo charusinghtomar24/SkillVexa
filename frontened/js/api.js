@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = "https://skillvexa-6am8.onrender.com";
 
 async function apiRequest(endpoint, options = {}) {
     const token = localStorage.getItem("token");

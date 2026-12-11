@@ -2,7 +2,7 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
-    const API_BASE_URL = "http://localhost:8080";
+    const API_BASE_URL = "https://skillvexa-6am8.onrender.com";
 
     const chatMessages = document.getElementById("chatMessages");
     const chatForm = document.getElementById("chatForm");

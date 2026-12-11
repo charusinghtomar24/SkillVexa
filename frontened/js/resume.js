@@ -238,7 +238,7 @@ async function uploadResume() {
 
         const response =
             await fetch(
-                "http://localhost:8080/resumes/upload",
+                "https://skillvexa-6am8.onrender.com/resumes/upload",
                 {
                     method: "POST",
 
@@ -435,7 +435,7 @@ function viewResume(resumeId) {
 
 
     const url =
-        `http://localhost:8080/resumes/view/${resumeId}`;
+        `https://skillvexa-6am8.onrender.com/resumes/view/${resumeId}`;
 
 
     fetch(

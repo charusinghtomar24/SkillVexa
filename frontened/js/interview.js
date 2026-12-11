@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const API_BASE_URL =
         typeof window.API_BASE_URL === "string" && window.API_BASE_URL
             ? window.API_BASE_URL.replace(/\/+$/, "")
-            : "http://localhost:8080";
+            : "https://skillvexa-6am8.onrender.com";
 
     const QUESTIONS_ENDPOINT = `${API_BASE_URL}/interview/questions`;
 

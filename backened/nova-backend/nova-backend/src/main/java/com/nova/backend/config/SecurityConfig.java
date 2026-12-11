@@ -23,35 +23,23 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(
-            JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-            .cors(cors ->
-                cors.configurationSource(corsConfigurationSource())
-            )
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session ->
-                session.sessionCreationPolicy(
-                    SessionCreationPolicy.STATELESS
-                )
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-
                 .requestMatchers("/auth/**", "/error").permitAll()
-
-                // Only ADMIN role can access admin APIs.
                 .requestMatchers("/admin/**").hasRole("ADMIN")
-
-                // All remaining protected endpoints need authentication.
                 .anyRequest().authenticated()
             )
             .addFilterBefore(
@@ -69,7 +57,8 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
             "http://127.0.0.1:5501",
-            "http://localhost:5501"
+            "http://localhost:5501",
+            "https://skillvexa-frontened.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(
@@ -80,7 +69,7 @@ public class SecurityConfig {
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+            new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", configuration);
 

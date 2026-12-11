@@ -1,4 +1,3 @@
-
 // ========================================
 // Skillvexa Authentication
 // Login + Register + Role-Based Redirect
@@ -16,8 +15,8 @@ const resetFormContainer = document.querySelector("#resetPasswordSection");
 const showRegisterLink = document.querySelector("#showRegister");
 const showLoginLink = document.querySelector("#showLogin");
 
-const DASHBOARD_URL = "http://127.0.0.1:5501/pages/dashboard.html";
-const ADMIN_PANEL_URL = "http://127.0.0.1:5501/pages/admin.html";
+const DASHBOARD_URL = "/pages/dashboard.html";
+const ADMIN_PANEL_URL = "/pages/admin.html";
 
 // ========================================
 // HELPER FUNCTIONS
@@ -36,45 +35,34 @@ function showAuthMessage(elementId, message, type = "error") {
 }
 
 function clearAuthMessages() {
-    document.querySelectorAll(".auth-message").forEach(function (element) {
+    document.querySelectorAll(".auth-message").forEach(element => {
         element.textContent = "";
         element.className = "auth-message";
     });
 }
 
 function showAuthSection(section) {
-    const sections = [
+    [
         loginFormContainer,
         registerFormContainer,
         forgotFormContainer,
         resetFormContainer
-    ];
-
-    sections.forEach(function (item) {
-        if (item) {
-            item.style.display = "none";
-        }
+    ].forEach(item => {
+        if (item) item.style.display = "none";
     });
 
-    if (section) {
-        section.style.display = "block";
-    }
+    if (section) section.style.display = "block";
 
     clearAuthMessages();
 }
 
 function updateAuthHeading(title, subtitle) {
-    if (authTitle) {
-        authTitle.textContent = title;
-    }
-
-    if (authSubtitle) {
-        authSubtitle.textContent = subtitle;
-    }
+    if (authTitle) authTitle.textContent = title;
+    if (authSubtitle) authSubtitle.textContent = subtitle;
 }
 
 // ========================================
-// STUDENT / ADMIN LOGIN SELECTION
+// LOGIN ROLE SELECTION
 // ========================================
 
 const studentLoginOption = document.querySelector("#studentLoginOption");
@@ -82,22 +70,16 @@ const adminLoginOption = document.querySelector("#adminLoginOption");
 const selectedLoginRole = document.querySelector("#selectedLoginRole");
 
 function selectLoginRole(role) {
-    if (selectedLoginRole) {
-        selectedLoginRole.value = role;
-    }
+    if (selectedLoginRole) selectedLoginRole.value = role;
 
     if (studentLoginOption) {
-        const isStudent = role === "USER";
-
-        studentLoginOption.classList.toggle("active", isStudent);
-        studentLoginOption.setAttribute("aria-pressed", String(isStudent));
+        studentLoginOption.classList.toggle("active", role === "USER");
+        studentLoginOption.setAttribute("aria-pressed", String(role === "USER"));
     }
 
     if (adminLoginOption) {
-        const isAdmin = role === "ADMIN";
-
-        adminLoginOption.classList.toggle("active", isAdmin);
-        adminLoginOption.setAttribute("aria-pressed", String(isAdmin));
+        adminLoginOption.classList.toggle("active", role === "ADMIN");
+        adminLoginOption.setAttribute("aria-pressed", String(role === "ADMIN"));
     }
 
     const loginButton = document.querySelector("#loginBtn");
@@ -110,56 +92,39 @@ function selectLoginRole(role) {
     clearAuthMessages();
 }
 
-if (studentLoginOption) {
-    studentLoginOption.addEventListener("click", function () {
-        selectLoginRole("USER");
-    });
-}
-
-if (adminLoginOption) {
-    adminLoginOption.addEventListener("click", function () {
-        selectLoginRole("ADMIN");
-    });
-}
+studentLoginOption?.addEventListener("click", () => selectLoginRole("USER"));
+adminLoginOption?.addEventListener("click", () => selectLoginRole("ADMIN"));
 
 selectLoginRole("USER");
 
 // ========================================
-// SHOW REGISTER FORM
+// SHOW REGISTER / LOGIN
 // ========================================
 
-if (showRegisterLink) {
-    showRegisterLink.addEventListener("click", function (event) {
-        event.preventDefault();
+showRegisterLink?.addEventListener("click", event => {
+    event.preventDefault();
 
-        showAuthSection(registerFormContainer);
+    showAuthSection(registerFormContainer);
 
-        updateAuthHeading(
-            "Create Your Account",
-            "Start your career journey with Skillvexa."
-        );
-    });
-}
+    updateAuthHeading(
+        "Create Your Account",
+        "Start your career journey with Skillvexa."
+    );
+});
 
-// ========================================
-// SHOW LOGIN FORM
-// ========================================
+showLoginLink?.addEventListener("click", event => {
+    event.preventDefault();
 
-if (showLoginLink) {
-    showLoginLink.addEventListener("click", function (event) {
-        event.preventDefault();
+    showAuthSection(loginFormContainer);
 
-        showAuthSection(loginFormContainer);
-
-        updateAuthHeading(
-            "Welcome Back",
-            "Your Next Step Starts Here."
-        );
-    });
-}
+    updateAuthHeading(
+        "Welcome Back",
+        "Your Next Step Starts Here."
+    );
+});
 
 // ========================================
-// SAVE AUTHENTICATION DETAILS
+// SAVE SESSION
 // ========================================
 
 function saveUserSession(response, fallbackEmail, fallbackName = "") {
@@ -170,9 +135,7 @@ function saveUserSession(response, fallbackEmail, fallbackName = "") {
     const role = String(response.role || "").trim().toUpperCase();
 
     if (!role) {
-        throw new Error(
-            "Your account role was not returned by the server."
-        );
+        throw new Error("Account role was not returned by the server.");
     }
 
     localStorage.setItem("token", response.token);
@@ -185,7 +148,7 @@ function saveUserSession(response, fallbackEmail, fallbackName = "") {
 }
 
 // ========================================
-// REDIRECT BY ROLE
+// ROLE-BASED REDIRECT
 // ========================================
 
 function redirectByRole(role) {
@@ -199,22 +162,16 @@ function redirectByRole(role) {
         return;
     }
 
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("role");
-
-    throw new Error(
-        "Your account has an unrecognized role. Please contact the administrator."
-    );
+    throw new Error("Unrecognized account role.");
 }
 
 // ========================================
-// LOGIN USER
+// LOGIN
 // ========================================
 
-async function loginUser() {
+async function loginUser(event) {
+    event?.preventDefault();
+
     const email = document.querySelector("#loginEmail")?.value.trim();
     const password = document.querySelector("#loginPassword")?.value;
     const loginButton = document.querySelector("#loginBtn");
@@ -222,10 +179,7 @@ async function loginUser() {
     const selectedRole = selectedLoginRole?.value || "USER";
 
     if (!email || !password) {
-        showAuthMessage(
-            "loginMessage",
-            "Please enter your email and password."
-        );
+        showAuthMessage("loginMessage", "Please enter your email and password.");
         return;
     }
 
@@ -237,15 +191,11 @@ async function loginUser() {
     try {
         const response = await apiRequest("/auth/login", {
             method: "POST",
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
+            body: JSON.stringify({ email, password })
         });
 
         const actualRole = String(response.role || "").trim().toUpperCase();
 
-        // Selected role must match the role returned by the backend.
         if (actualRole !== selectedRole) {
             showAuthMessage(
                 "loginMessage",
@@ -257,7 +207,6 @@ async function loginUser() {
         }
 
         saveUserSession(response, email);
-
         redirectByRole(actualRole);
 
     } catch (error) {
@@ -267,11 +216,12 @@ async function loginUser() {
             "loginMessage",
             error.message || "Login failed. Please check your credentials."
         );
+
     } finally {
         if (loginButton) {
             loginButton.disabled = false;
             loginButton.textContent =
-                (selectedLoginRole?.value || "USER") === "ADMIN"
+                selectedLoginRole?.value === "ADMIN"
                     ? "Admin Login"
                     : "Student Login";
         }
@@ -279,22 +229,23 @@ async function loginUser() {
 }
 
 // ========================================
-// REGISTER USER
+// REGISTER
+// Successful registration returns to LOGIN
 // ========================================
 
-async function registerUser() {
+async function registerUser(event) {
+    event?.preventDefault();
+
     const name = document.querySelector("#registerName")?.value.trim();
     const email = document.querySelector("#registerEmail")?.value.trim();
     const password = document.querySelector("#registerPassword")?.value;
     const confirmPassword = document.querySelector("#confirmPassword")?.value;
     const careerGoal = document.querySelector("#careerGoal")?.value;
+
     const registerButton = document.querySelector("#registerBtn");
 
     if (!name || !email || !password || !confirmPassword || !careerGoal) {
-        showAuthMessage(
-            "registerMessage",
-            "Please fill in all fields."
-        );
+        showAuthMessage("registerMessage", "Please fill in all fields.");
         return;
     }
 
@@ -323,32 +274,49 @@ async function registerUser() {
         const response = await apiRequest("/auth/register", {
             method: "POST",
             body: JSON.stringify({
-                name: name,
-                email: email,
-                password: password,
-                confirmPassword: confirmPassword,
-                careerGoal: careerGoal
+                name,
+                email,
+                password,
+                confirmPassword,
+                careerGoal
             })
         });
 
-        const role = String(response.role || "").trim().toUpperCase();
-
-        // A new registration must never grant administrator access.
-        if (role === "ADMIN") {
-            throw new Error(
-                "Unexpected administrator role returned during registration."
-            );
+        // Registration must not automatically log in the user.
+        if (!response || response.id == null) {
+            throw new Error("Account creation response was incomplete.");
         }
 
-        if (role !== "USER" && role !== "STUDENT") {
-            throw new Error("The server returned an unrecognized account role.");
-        }
+        // Clear any previous session.
+        [
+            "token",
+            "userId",
+            "userName",
+            "userEmail",
+            "role"
+        ].forEach(key => localStorage.removeItem(key));
 
-        saveUserSession(response, email, name);
+        // Open login form.
+        showAuthSection(loginFormContainer);
 
-        alert("Account created successfully!");
+        updateAuthHeading(
+            "Welcome Back",
+            "Your account has been created. Please log in to continue."
+        );
 
-        redirectByRole(role);
+        const loginEmail = document.querySelector("#loginEmail");
+
+        if (loginEmail) loginEmail.value = email;
+
+        const loginPassword = document.querySelector("#loginPassword");
+
+        if (loginPassword) loginPassword.value = "";
+
+        showAuthMessage(
+            "loginMessage",
+            "Account created successfully! Please log in with your password.",
+            "success"
+        );
 
     } catch (error) {
         console.error("Registration Error:", error);
@@ -357,6 +325,7 @@ async function registerUser() {
             "registerMessage",
             error.message || "Could not create your account. Please try again."
         );
+
     } finally {
         if (registerButton) {
             registerButton.disabled = false;
@@ -366,32 +335,12 @@ async function registerUser() {
 }
 
 // ========================================
-// FORGOT PASSWORD SCREEN
+// FORGOT PASSWORD
 // ========================================
 
 const forgotPasswordLink = document.querySelector("#forgotPasswordLink");
 const backToLoginFromForgot = document.querySelector("#backToLoginFromForgot");
 const backToLoginFromReset = document.querySelector("#backToLoginFromReset");
-
-if (forgotPasswordLink) {
-    forgotPasswordLink.addEventListener("click", function (event) {
-        event.preventDefault();
-
-        const loginEmail = document.querySelector("#loginEmail")?.value.trim();
-        const forgotEmail = document.querySelector("#forgotEmail");
-
-        if (forgotEmail && loginEmail) {
-            forgotEmail.value = loginEmail;
-        }
-
-        showAuthSection(forgotFormContainer);
-
-        updateAuthHeading(
-            "Password Recovery",
-            "Recover access to your Skillvexa account."
-        );
-    });
-}
 
 function returnToLogin() {
     showAuthSection(loginFormContainer);
@@ -402,194 +351,188 @@ function returnToLogin() {
     );
 }
 
-if (backToLoginFromForgot) {
-    backToLoginFromForgot.addEventListener("click", function (event) {
-        event.preventDefault();
-        returnToLogin();
-    });
-}
+forgotPasswordLink?.addEventListener("click", event => {
+    event.preventDefault();
 
-if (backToLoginFromReset) {
-    backToLoginFromReset.addEventListener("click", function (event) {
-        event.preventDefault();
-        returnToLogin();
-    });
-}
+    const loginEmail = document.querySelector("#loginEmail")?.value.trim();
+    const forgotEmail = document.querySelector("#forgotEmail");
+
+    if (forgotEmail && loginEmail) forgotEmail.value = loginEmail;
+
+    showAuthSection(forgotFormContainer);
+
+    updateAuthHeading(
+        "Password Recovery",
+        "Recover access to your Skillvexa account."
+    );
+});
+
+backToLoginFromForgot?.addEventListener("click", event => {
+    event.preventDefault();
+    returnToLogin();
+});
+
+backToLoginFromReset?.addEventListener("click", event => {
+    event.preventDefault();
+    returnToLogin();
+});
 
 // ========================================
-// SEND EMAIL OTP
-// POST /auth/forgot-password
+// SEND OTP
 // ========================================
 
 const forgotPasswordForm = document.querySelector("#forgotPasswordForm");
 const sendOtpButton = document.querySelector("#sendOtpBtn");
 
-if (forgotPasswordForm) {
-    forgotPasswordForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
+forgotPasswordForm?.addEventListener("submit", async event => {
+    event.preventDefault();
 
-        const email = document.querySelector("#forgotEmail")?.value.trim();
+    const email = document.querySelector("#forgotEmail")?.value.trim();
 
-        if (!email) {
-            showAuthMessage(
-                "forgotPasswordMessage",
-                "Please enter your registered email address."
-            );
-            return;
-        }
+    if (!email) {
+        showAuthMessage(
+            "forgotPasswordMessage",
+            "Please enter your registered email address."
+        );
+        return;
+    }
 
+    if (sendOtpButton) {
+        sendOtpButton.disabled = true;
+        sendOtpButton.textContent = "Sending OTP...";
+    }
+
+    try {
+        const response = await apiRequest("/auth/forgot-password", {
+            method: "POST",
+            body: JSON.stringify({ email })
+        });
+
+        const resetEmail = document.querySelector("#resetEmail");
+        if (resetEmail) resetEmail.value = email;
+
+        showAuthSection(resetFormContainer);
+
+        updateAuthHeading(
+            "Reset Password",
+            "Check your inbox for the verification code."
+        );
+
+        showAuthMessage(
+            "resetPasswordMessage",
+            response.message || "Please check your email for the OTP.",
+            "info"
+        );
+
+    } catch (error) {
+        console.error("Send OTP Error:", error);
+
+        showAuthMessage(
+            "forgotPasswordMessage",
+            error.message || "Unable to send OTP. Please try again."
+        );
+
+    } finally {
         if (sendOtpButton) {
-            sendOtpButton.disabled = true;
-            sendOtpButton.textContent = "Sending OTP...";
+            sendOtpButton.disabled = false;
+            sendOtpButton.textContent = "Send OTP";
         }
-
-        try {
-            const response = await apiRequest("/auth/forgot-password", {
-                method: "POST",
-                body: JSON.stringify({
-                    email: email
-                })
-            });
-
-            const resetEmail = document.querySelector("#resetEmail");
-
-            if (resetEmail) {
-                resetEmail.value = email;
-            }
-
-            showAuthSection(resetFormContainer);
-
-            updateAuthHeading(
-                "Reset Password",
-                "Check your inbox for the verification code."
-            );
-
-            showAuthMessage(
-                "resetPasswordMessage",
-                response.message ||
-                    "If an account exists with this email, an OTP may have been sent. Please check your inbox.",
-                "info"
-            );
-
-        } catch (error) {
-            console.error("Send OTP Error:", error);
-
-            showAuthMessage(
-                "forgotPasswordMessage",
-                error.message || "Unable to send OTP. Please try again."
-            );
-        } finally {
-            if (sendOtpButton) {
-                sendOtpButton.disabled = false;
-                sendOtpButton.textContent = "Send OTP";
-            }
-        }
-    });
-}
+    }
+});
 
 // ========================================
 // RESET PASSWORD
-// POST /auth/reset-password
 // ========================================
 
 const resetPasswordForm = document.querySelector("#resetPasswordForm");
 const resetPasswordButton = document.querySelector("#resetPasswordBtn");
 
-if (resetPasswordForm) {
-    resetPasswordForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
+resetPasswordForm?.addEventListener("submit", async event => {
+    event.preventDefault();
 
-        const email = document.querySelector("#resetEmail")?.value.trim();
-        const otp = document.querySelector("#resetOtp")?.value.trim();
-        const newPassword = document.querySelector("#newPassword")?.value;
-        const confirmPassword =
-            document.querySelector("#confirmNewPassword")?.value;
+    const email = document.querySelector("#resetEmail")?.value.trim();
+    const otp = document.querySelector("#resetOtp")?.value.trim();
+    const newPassword = document.querySelector("#newPassword")?.value;
+    const confirmPassword =
+        document.querySelector("#confirmNewPassword")?.value;
 
-        if (!email || !otp || !newPassword || !confirmPassword) {
-            showAuthMessage(
-                "resetPasswordMessage",
-                "Please fill in all fields."
-            );
-            return;
-        }
+    if (!email || !otp || !newPassword || !confirmPassword) {
+        showAuthMessage("resetPasswordMessage", "Please fill in all fields.");
+        return;
+    }
 
-        if (!/^\d{6}$/.test(otp)) {
-            showAuthMessage(
-                "resetPasswordMessage",
-                "Please enter the six-digit OTP sent to your email."
-            );
-            return;
-        }
+    if (!/^\d{6}$/.test(otp)) {
+        showAuthMessage(
+            "resetPasswordMessage",
+            "Please enter the six-digit OTP."
+        );
+        return;
+    }
 
-        if (newPassword.length < 8) {
-            showAuthMessage(
-                "resetPasswordMessage",
-                "Password must contain at least 8 characters."
-            );
-            return;
-        }
+    if (newPassword.length < 8) {
+        showAuthMessage(
+            "resetPasswordMessage",
+            "Password must contain at least 8 characters."
+        );
+        return;
+    }
 
-        if (newPassword !== confirmPassword) {
-            showAuthMessage(
-                "resetPasswordMessage",
-                "New password and confirm password do not match."
-            );
-            return;
-        }
+    if (newPassword !== confirmPassword) {
+        showAuthMessage(
+            "resetPasswordMessage",
+            "New password and confirm password do not match."
+        );
+        return;
+    }
 
+    if (resetPasswordButton) {
+        resetPasswordButton.disabled = true;
+        resetPasswordButton.textContent = "Resetting Password...";
+    }
+
+    try {
+        const response = await apiRequest("/auth/reset-password", {
+            method: "POST",
+            body: JSON.stringify({
+                email,
+                otp,
+                newPassword,
+                confirmPassword
+            })
+        });
+
+        showAuthMessage(
+            "resetPasswordMessage",
+            response.message || "Password reset successfully. Please log in.",
+            "success"
+        );
+
+        document.querySelector("#resetOtp").value = "";
+        document.querySelector("#newPassword").value = "";
+        document.querySelector("#confirmNewPassword").value = "";
+
+        setTimeout(() => {
+            const loginEmail = document.querySelector("#loginEmail");
+            if (loginEmail) loginEmail.value = email;
+
+            returnToLogin();
+        }, 1800);
+
+    } catch (error) {
+        console.error("Reset Password Error:", error);
+
+        showAuthMessage(
+            "resetPasswordMessage",
+            error.message || "Unable to reset password. Please try again."
+        );
+
+    } finally {
         if (resetPasswordButton) {
-            resetPasswordButton.disabled = true;
-            resetPasswordButton.textContent = "Resetting Password...";
+            resetPasswordButton.disabled = false;
+            resetPasswordButton.textContent = "Reset Password";
         }
-
-        try {
-            const response = await apiRequest("/auth/reset-password", {
-                method: "POST",
-                body: JSON.stringify({
-                    email: email,
-                    otp: otp,
-                    newPassword: newPassword,
-                    confirmPassword: confirmPassword
-                })
-            });
-
-            showAuthMessage(
-                "resetPasswordMessage",
-                response.message ||
-                    "Password reset successfully. Please log in with your new password.",
-                "success"
-            );
-
-            // Clear sensitive fields after successful reset.
-            document.querySelector("#resetOtp").value = "";
-            document.querySelector("#newPassword").value = "";
-            document.querySelector("#confirmNewPassword").value = "";
-
-            setTimeout(function () {
-                const loginEmail = document.querySelector("#loginEmail");
-
-                if (loginEmail) {
-                    loginEmail.value = email;
-                }
-
-                returnToLogin();
-            }, 1800);
-
-        } catch (error) {
-            console.error("Reset Password Error:", error);
-
-            showAuthMessage(
-                "resetPasswordMessage",
-                error.message || "Unable to reset password. Please try again."
-            );
-        } finally {
-            if (resetPasswordButton) {
-                resetPasswordButton.disabled = false;
-                resetPasswordButton.textContent = "Reset Password";
-            }
-        }
-    });
-}
+    }
+});
 
 // ========================================
 // REMEMBER ME
@@ -602,30 +545,37 @@ const rememberMeCheckbox = document.querySelector("#rememberMe");
 if (rememberedEmail && loginEmailInput) {
     loginEmailInput.value = rememberedEmail;
 
-    if (rememberMeCheckbox) {
-        rememberMeCheckbox.checked = true;
-    }
+    if (rememberMeCheckbox) rememberMeCheckbox.checked = true;
 }
 
-if (rememberMeCheckbox && loginEmailInput) {
-    rememberMeCheckbox.addEventListener("change", function () {
-        if (!rememberMeCheckbox.checked) {
-            localStorage.removeItem("rememberedEmail");
-        }
-    });
-}
+rememberMeCheckbox?.addEventListener("change", function () {
+    if (!this.checked) {
+        localStorage.removeItem("rememberedEmail");
+    }
+});
+
+// ========================================
+// FORM SUBMISSION HANDLERS
+// ========================================
 
 const loginForm = document.querySelector("#loginForm");
+const registerForm = document.querySelector("#registerForm");
 
-if (loginForm) {
-    loginForm.addEventListener("submit", function () {
-        const email = loginEmailInput?.value.trim();
+loginForm?.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-        if (rememberMeCheckbox?.checked && email) {
-            localStorage.setItem("rememberedEmail", email);
-        } else {
-            localStorage.removeItem("rememberedEmail");
-        }
-    });
-}
+    const email = loginEmailInput?.value.trim();
 
+    if (rememberMeCheckbox?.checked && email) {
+        localStorage.setItem("rememberedEmail", email);
+    } else {
+        localStorage.removeItem("rememberedEmail");
+    }
+
+    loginUser(event);
+});
+
+registerForm?.addEventListener("submit", function (event) {
+    event.preventDefault();
+    registerUser(event);
+});

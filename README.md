@@ -1,2 +1,2 @@
 # NOVA
-An AI-powered career development platform that helps students build resumes, identify skill gaps, explore job opportunities, and achieve their career goals.
+An AI-powered career development platform that helps students manage profile, check resume score, identify skill gaps, Carrer roadmap, chat with ai assistant, interview preparation questions.
